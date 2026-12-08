@@ -1,0 +1,178 @@
+# =====================================================================
+# consultas_promql.txt - AndysMotors - EFT ADY1103 - Demian Hurtubia
+# Consultas PromQL de los dashboards de Grafana (Infraestructura,
+# Negocio, Costos y Perdidas). Todas validadas contra Prometheus v2.53.0.
+#
+# Filtro comun:  route!~"/metrics|/health|/admin.*"
+#   Excluye el trafico del propio monitoreo (scrapes de Prometheus, health
+#   checks y el panel de fallas del script). Sin el, los miles de 200 de
+#   los scrapes diluyen los errores y la latencia reales de los clientes.
+#
+# Por que rate() y no el contador crudo:
+#   http_requests_total y los *_total de negocio son CONTADORES: solo suben
+#   y se reinician a 0 si el contenedor se reinicia. El valor crudo dice
+#   "cuantas desde que arranco", no "que pasa ahora". rate(x[2m]) calcula
+#   la velocidad por segundo en los ultimos 2 minutos y corrige los
+#   reinicios; increase(x[5m]) es lo mismo expresado como cantidad.
+#   2m = varios scrapes de 10 s: suaviza el ruido sin esconder la falla.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# I5. Disponibilidad tecnica por plataforma (% respuestas no-5xx)
+# Panel: Stat | Unidad: Percent (0-100)
+# Umbral: rojo < 99 (SLA) <= amarillo < 99,5 (SLO) <= verde
+# Aisla: la plataforma que devuelve 5xx (p. ej. Pagos con 502 cuando el
+#   proveedor externo hace timeout en gateway_lento). Ojo: la falla
+#   agenda_silenciosa NO baja este indicador (responde 201): por eso
+#   hacen falta las metricas de negocio (N1).
+# sum by (servicio): agrupa todas las rutas/metodos de cada plataforma.
+# Evidencia: C09 (foto Prometheus Graph + evidencias/registros/C09-promql-disponibilidad.txt)
+# ---------------------------------------------------------------------
+100 * sum by (servicio) (rate(http_requests_total{route!~"/metrics|/health|/admin.*", status_code!~"5.."}[2m]))
+    / sum by (servicio) (rate(http_requests_total{route!~"/metrics|/health|/admin.*"}[2m]))
+
+
+# ---------------------------------------------------------------------
+# I6. Latencia p95 por plataforma (s)
+# Panel: Time series | Unidad: seconds
+# Umbral: verde < 2 s (SLO) <= amarillo < 3 s (SLA) <= rojo
+# Aisla: db_lenta (sube stock, agenda, crm y pagos, que consultan la BD)
+#   y gateway_lento (sube solo pagos).
+# Por que sum by (le, servicio) ANTES de histogram_quantile: el histograma
+#   esta repartido en una serie por bucket (le) y por ruta/metodo/codigo.
+#   Hay que sumar los buckets de todas las rutas de cada plataforma
+#   CONSERVANDO "le" (si se pierde, no hay histograma que interpolar) y
+#   "servicio" (una linea por plataforma). Promediar percentiles ya
+#   calculados por ruta seria matematicamente incorrecto.
+# Evidencia: C10 (foto + evidencias/registros/C10-promql-latencia-p95.txt)
+# ---------------------------------------------------------------------
+histogram_quantile(0.95,
+  sum by (le, servicio) (rate(http_request_duration_seconds_bucket{route!~"/metrics|/health|/admin.*"}[2m])))
+
+
+# ---------------------------------------------------------------------
+# I7. Latencia p95 del proveedor externo de pagos (s)
+# Panel: Time series | Unidad: seconds
+# Umbral: verde < 1 s <= amarillo < 3 s <= rojo   (normal ~0,25 s)
+# Aisla: gateway_lento. Mide la llamada SALIENTE de Pagos al proveedor
+#   (metrica de dependencia), asi se distingue "Pagos esta lento por su
+#   culpa" de "Pagos esta lento porque el tercero esta lento".
+# sum by (le): un solo destino, solo se conserva el bucket.
+# Evidencia: C11 (foto + evidencias/registros/C11-promql-proveedor.txt)
+# ---------------------------------------------------------------------
+histogram_quantile(0.95,
+  sum by (le) (rate(dependencia_request_duration_seconds_bucket{destino="gateway-externo"}[2m])))
+
+
+# ---------------------------------------------------------------------
+# I8. Respuestas con error por plataforma y codigo (req/min)
+# Panel: Time series apilado (barras) | Unidad: req/min
+# Umbral: verde 0, rojo desde 1 req/min
+# Aisla: gateway_rechazos (402 en pagos) y los 502 de pagos por timeout
+#   del proveedor. "60 *" convierte req/s en req/min (mas legible).
+# sum by (servicio, status_code): una serie por plataforma y codigo.
+# Evidencia: C12 (umbrales) y dashboard Infraestructura (C13)
+# ---------------------------------------------------------------------
+60 * sum by (servicio, status_code) (
+  rate(http_requests_total{status_code=~"4..|5..", route!~"/metrics|/health|/admin.*"}[2m]))
+
+
+# =====================================================================
+# Resto del dashboard Infraestructura
+# =====================================================================
+
+# I1. Estado de los targets de scraping (State timeline; 1=UP verde, 0=DOWN rojo)
+up
+
+# I2. CPU de la instancia EC2 (%) (verde, amarillo 70, rojo 85)
+100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])))
+
+# I3. Memoria usada de la EC2 (%) (verde, amarillo 75, rojo 90)
+100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+
+# I4. Disco raiz usado (%) (verde, amarillo 70, rojo 85)
+100 * (1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}
+         / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"})
+
+
+# =====================================================================
+# Dashboard Negocio (lenguaje ejecutivo)
+# =====================================================================
+
+# N1. ¿Que % de las visitas agendadas queda realmente guardado?
+#   Gauge, Percent. Rojo < 98 (SLA) <= amarillo < 99 (SLO) <= verde.
+#   Detecta agenda_silenciosa en minutos (Agenda responde 201 pero no guarda).
+100 * sum(increase(agendamientos_confirmados_total[5m]))
+    / sum(increase(agendamientos_solicitados_total[5m]))
+
+# N2. Visitas solicitadas vs. guardadas por minuto (Time series, visitas/min)
+# Consulta A - Solicitadas por clientes
+60 * sum(rate(agendamientos_solicitados_total[2m]))
+# Consulta B - Guardadas en el sistema
+60 * sum(rate(agendamientos_confirmados_total[2m]))
+
+# N3. Oportunidades comerciales con cliente asignado (%)
+#   Stat con grafico. Rojo < 95 <= amarillo < 99 <= verde. Detecta crm_huerfano.
+100 * sum(increase(oportunidades_vinculadas_total[5m]))
+    / sum(increase(oportunidades_creadas_total[5m]))
+
+# N4. Resultado de los pagos en el periodo (Pie chart, Instant)
+sum by (resultado) (increase(pagos_total[$__range]))
+
+# N5. Pagos no aprobados (%) vs. tasa normal de 4% (verde, amarillo 6, rojo 10)
+100 * sum(rate(pagos_total{resultado!="aprobado"}[2m])) / sum(rate(pagos_total[2m]))
+
+# N6. Visitas perdidas por sucursal (Bar gauge, Instant; verde 0, rojo desde 1)
+sum by (sucursal) (increase(agendamientos_solicitados_total[$__range]))
+  - sum by (sucursal) (increase(agendamientos_confirmados_total[$__range]))
+
+# N7. Monto aprobado en el periodo (Stat, Instant, CLP)
+sum(increase(monto_transado_clp_total[$__range]))
+
+
+# =====================================================================
+# Dashboard Costos y Perdidas (parametros 4.2 del post-mortem)
+#   CLP 279.720 por agendamiento no guardado
+#   CLP 186.480 por oportunidad sin cliente
+#   CLP 1.132.200 x 22% de abandono por pago fallido sobre el 4% normal
+# Umbral comun: verde, amarillo 35.700 (costo mensual), rojo 357.000 (10x)
+# =====================================================================
+
+# P1. Perdida estimada por visitas no guardadas (CLP)
+(sum(increase(agendamientos_solicitados_total[$__range]))
+  - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720
+
+# P2. Perdida estimada por oportunidades sin cliente (CLP)
+(sum(increase(oportunidades_creadas_total[$__range]))
+  - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480
+
+# P3. Perdida estimada por pagos fallidos sobre lo normal (CLP)
+clamp_min(
+    sum(increase(pagos_total{resultado!="aprobado"}[$__range]))
+  - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200
+
+# P4. Perdida total estimada del periodo (CLP)
+#   "or vector(0)": si una de las tres partes no tiene datos, suma 0 en vez
+#   de dejar vacio todo el resultado.
+  ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))
++ ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))
++ (clamp_min(sum(increase(pagos_total{resultado!="aprobado"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0))
+
+# P5. Ritmo de perdida (CLP por minuto), series apiladas
+# Consulta A - Agenda
+60 * (sum(rate(agendamientos_solicitados_total[2m])) - sum(rate(agendamientos_confirmados_total[2m]))) * 279720
+# Consulta B - CRM
+60 * (sum(rate(oportunidades_creadas_total[2m])) - sum(rate(oportunidades_vinculadas_total[2m]))) * 186480
+# Consulta C - Pagos
+60 * clamp_min(sum(rate(pagos_total{resultado!="aprobado"}[2m])) - 0.04 * sum(rate(pagos_total[2m])), 0) * 0.22 * 1132200
+
+# P6. Costo mensual de la observabilidad (CLP/mes; reemplazar por el de la Fase 9)
+vector(35700)
+
+# P7. ¿Cuantos meses de observabilidad paga la perdida del periodo? (verde, amarillo 1, rojo 12)
+(
+    ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))
+  + ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))
+  + (clamp_min(sum(increase(pagos_total{resultado!="aprobado"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0))
+) / 35700

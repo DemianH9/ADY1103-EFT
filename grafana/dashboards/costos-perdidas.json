@@ -1,0 +1,568 @@
+{
+  "uid": "andys-costos",
+  "title": "AndysMotors – Costos y Pérdidas",
+  "description": "Audiencia: gerencia general. Perdida estimada en CLP con los parametros 4.2 del post-mortem.",
+  "tags": [
+    "andysmotors",
+    "eft-ady1103"
+  ],
+  "timezone": "utc",
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "P0. Supuestos del cálculo",
+      "type": "text",
+      "description": "Parametros economicos 4.2 del post-mortem usados en todos los paneles.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 14
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Supuestos del cálculo (post-mortem INC-2026-1114, sección 4.2)\n\n| Parámetro | Valor |\n|---|---|\n| Ticket promedio de una venta | CLP 14.800.000 |\n| Margen bruto por venta (9%) | **CLP 1.332.000** |\n| Conversión agendamiento → venta | 21% |\n| Conversión oportunidad en CRM → venta | 14% |\n| Conversión reserva pagada → venta | 85% |\n| Tasa normal de rechazo de pagos | 4% |\n| Tipo de cambio | 1 USD = CLP 950 |\n\n| Evento perdido | Cálculo | Valor esperado |\n|---|---|---|\n| 1 agendamiento no guardado | 1.332.000 × 0,21 | **CLP 279.720** |\n| 1 oportunidad sin cliente | 1.332.000 × 0,14 | **CLP 186.480** |\n| 1 pago fallido sobre el 4% normal | 1.132.200 × 22% de abandono | **CLP 249.084** |\n\nUmbrales de pérdida: verde < costo mensual de la observabilidad (CLP 35.700) · amarillo ≥ CLP 35.700 · rojo ≥ CLP 357.000 (10 veces).\n"
+      }
+    },
+    {
+      "id": 2,
+      "title": "P1. Pérdida estimada por visitas no guardadas",
+      "type": "stat",
+      "description": "Visitas pedidas y no guardadas en el periodo × CLP 279.720.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "(sum(increase(agendamientos_solicitados_total[$__range]))\n  - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720",
+          "editorMode": "code",
+          "legendFormat": "Agenda",
+          "range": false,
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 35700,
+                "color": "yellow"
+              },
+              {
+                "value": 357000,
+                "color": "red"
+              }
+            ]
+          },
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 3,
+      "title": "P2. Pérdida estimada por oportunidades sin cliente",
+      "type": "stat",
+      "description": "Oportunidades del CRM sin cliente en el periodo × CLP 186.480.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "(sum(increase(oportunidades_creadas_total[$__range]))\n  - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480",
+          "editorMode": "code",
+          "legendFormat": "CRM",
+          "range": false,
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 14,
+        "y": 0,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 35700,
+                "color": "yellow"
+              },
+              {
+                "value": 357000,
+                "color": "red"
+              }
+            ]
+          },
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 4,
+      "title": "P3. Pérdida estimada por pagos fallidos sobre lo normal",
+      "type": "stat",
+      "description": "Pagos no aprobados sobre el 4% normal × 22% de abandono × CLP 1.132.200.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "clamp_min(\n    sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range]))\n  - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200",
+          "editorMode": "code",
+          "legendFormat": "Pagos",
+          "range": false,
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 35700,
+                "color": "yellow"
+              },
+              {
+                "value": 357000,
+                "color": "red"
+              }
+            ]
+          },
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 5,
+      "title": "P4. Pérdida total estimada del período",
+      "type": "stat",
+      "description": "Suma de las perdidas de Agenda, CRM y Pagos en el rango de tiempo seleccionado.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "  ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))\n+ ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))\n+ (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0))",
+          "editorMode": "code",
+          "legendFormat": "Pérdida total",
+          "range": false,
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 9,
+        "y": 5,
+        "w": 10,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 35700,
+                "color": "yellow"
+              },
+              {
+                "value": 357000,
+                "color": "red"
+              }
+            ]
+          },
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "value",
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 6,
+      "title": "P6. Costo mensual de la observabilidad",
+      "type": "stat",
+      "description": "Costo mensual estimado de la solucion (Pricing Calculator, Fase 9).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "vector(35700)",
+          "editorMode": "code",
+          "legendFormat": "Costo mensual",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "gridPos": {
+        "x": 19,
+        "y": 5,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP/mes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "blue"
+              }
+            ]
+          },
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "textMode": "auto",
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 8,
+      "title": "P7. ¿Cuántos meses de observabilidad paga la pérdida del período?",
+      "type": "gauge",
+      "description": "Perdida total del periodo dividida por el costo mensual de la observabilidad.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "(   ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))\n+ ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))\n+ (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0)) ) / 35700",
+          "editorMode": "code",
+          "legendFormat": "Meses",
+          "range": false,
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 19,
+        "y": 9,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: meses",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "yellow"
+              },
+              {
+                "value": 12,
+                "color": "red"
+              }
+            ]
+          },
+          "min": 0,
+          "max": 24,
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      }
+    },
+    {
+      "id": 7,
+      "title": "P5. Ritmo de pérdida (CLP por minuto)",
+      "type": "timeseries",
+      "description": "Pesos que se pierden cada minuto por Agenda, CRM y Pagos (series apiladas).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "A",
+          "expr": "60 * (sum(rate(agendamientos_solicitados_total[2m])) - sum(rate(agendamientos_confirmados_total[2m]))) * 279720",
+          "editorMode": "code",
+          "legendFormat": "Agenda",
+          "range": true,
+          "instant": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "B",
+          "expr": "60 * (sum(rate(oportunidades_creadas_total[2m])) - sum(rate(oportunidades_vinculadas_total[2m]))) * 186480",
+          "editorMode": "code",
+          "legendFormat": "CRM",
+          "range": true,
+          "instant": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "refId": "C",
+          "expr": "60 * clamp_min(sum(rate(pagos_total{resultado!=\"aprobado\"}[2m])) - 0.04 * sum(rate(pagos_total[2m])), 0) * 0.22 * 1132200",
+          "editorMode": "code",
+          "legendFormat": "Pagos",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: CLP/min",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 35700,
+                "color": "yellow"
+              },
+              {
+                "value": 357000,
+                "color": "red"
+              }
+            ]
+          },
+          "min": 0,
+          "decimals": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "CLP por minuto",
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 40,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}
