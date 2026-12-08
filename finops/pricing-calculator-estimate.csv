@@ -1,0 +1,15 @@
+﻿Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,37.910000000000004,454.92,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+EFT ADY1103 AndysMotors - Observabilidad (Demian Hurtubia),US East (N. Virginia),"EC2 monitoreo AndysMotors (Prometheus, Grafana, CloudWatch Agent)",Amazon EC2 ,0,31.968,383.62,USD,,"Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 1), Advance EC2 instance (t3.medium), Pricing strategy (On-Demand Utilization: 100 %Utilized/Month), Enable monitoring (disabled), EBS Storage amount (20 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+EFT ADY1103 AndysMotors - Observabilidad (Demian Hurtubia),US East (N. Virginia),"CloudWatch AndysMotors: logs 8,6 GB/mes, 5 metricas, alarma AC-5, dashboard",Amazon CloudWatch,0,5.9387,71.26,USD,,"Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1), Number of Metrics (includes detailed and custom metrics) (5), Standard Logs: Data Ingested (8.6 GB), Number of Dashboards (1), Number of Standard Resolution Alarm Metrics (1)"
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."

@@ -14,7 +14,7 @@
       },
       "id": 1,
       "options": {
-        "content": "### Supuestos del cálculo (post-mortem INC-2026-1114, sección 4.2)\n\n| Parámetro | Valor |\n|---|---|\n| Ticket promedio de una venta | CLP 14.800.000 |\n| Margen bruto por venta (9%) | **CLP 1.332.000** |\n| Conversión agendamiento → venta | 21% |\n| Conversión oportunidad en CRM → venta | 14% |\n| Conversión reserva pagada → venta | 85% |\n| Tasa normal de rechazo de pagos | 4% |\n| Tipo de cambio | 1 USD = CLP 950 |\n\n| Evento perdido | Cálculo | Valor esperado |\n|---|---|---|\n| 1 agendamiento no guardado | 1.332.000 × 0,21 | **CLP 279.720** |\n| 1 oportunidad sin cliente | 1.332.000 × 0,14 | **CLP 186.480** |\n| 1 pago fallido sobre el 4% normal | 1.132.200 × 22% de abandono | **CLP 249.084** |\n\nUmbrales de pérdida: verde < costo mensual de la observabilidad (CLP 35.700) · amarillo ≥ CLP 35.700 · rojo ≥ CLP 357.000 (10 veces).\n",
+        "content": "### Supuestos del cálculo (post-mortem INC-2026-1114, sección 4.2)\n\n| Parámetro | Valor |\n|---|---|\n| Ticket promedio de una venta | CLP 14.800.000 |\n| Margen bruto por venta (9%) | **CLP 1.332.000** |\n| Conversión agendamiento → venta | 21% |\n| Conversión oportunidad en CRM → venta | 14% |\n| Conversión reserva pagada → venta | 85% |\n| Tasa normal de rechazo de pagos | 4% |\n| Tipo de cambio | 1 USD = CLP 950 |\n\n| Evento perdido | Cálculo | Valor esperado |\n|---|---|---|\n| 1 agendamiento no guardado | 1.332.000 × 0,21 | **CLP 279.720** |\n| 1 oportunidad sin cliente | 1.332.000 × 0,14 | **CLP 186.480** |\n| 1 pago fallido sobre el 4% normal | 1.132.200 × 22% de abandono | **CLP 249.084** |\n\nUmbrales de pérdida: verde < costo mensual de la observabilidad (CLP 36.015) · amarillo ≥ CLP 36.015 · rojo ≥ CLP 360.150 (10 veces).\n\nCosto mensual de la observabilidad: USD 37,91 × 950 = CLP 36.015 (AWS Pricing Calculator).\n",
         "mode": "markdown"
       },
       "title": "P0. Supuestos del cálculo",
@@ -41,11 +41,11 @@
               },
               {
                 "color": "yellow",
-                "value": 35700
+                "value": 36015
               },
               {
                 "color": "red",
-                "value": 357000
+                "value": 360150
               }
             ]
           },
@@ -113,11 +113,11 @@
               },
               {
                 "color": "yellow",
-                "value": 35700
+                "value": 36015
               },
               {
                 "color": "red",
-                "value": 357000
+                "value": 360150
               }
             ]
           },
@@ -185,11 +185,11 @@
               },
               {
                 "color": "yellow",
-                "value": 35700
+                "value": 36015
               },
               {
                 "color": "red",
-                "value": 357000
+                "value": 360150
               }
             ]
           },
@@ -257,11 +257,11 @@
               },
               {
                 "color": "yellow",
-                "value": 35700
+                "value": 36015
               },
               {
                 "color": "red",
-                "value": 357000
+                "value": 360150
               }
             ]
           },
@@ -363,7 +363,7 @@
             "uid": "prometheus-andys"
           },
           "editorMode": "code",
-          "expr": "vector(35700)",
+          "expr": "vector(36015)",
           "instant": false,
           "legendFormat": "Costo mensual",
           "range": true,
@@ -433,7 +433,7 @@
             "uid": "prometheus-andys"
           },
           "editorMode": "code",
-          "expr": "(   ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))\n+ ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))\n+ (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0)) ) / 35700",
+          "expr": "(   ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))\n+ ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))\n+ (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0)) ) / 36015",
           "instant": true,
           "legendFormat": "Meses",
           "range": false,
@@ -481,11 +481,11 @@
               },
               {
                 "color": "yellow",
-                "value": 35700
+                "value": 36015
               },
               {
                 "color": "red",
-                "value": 357000
+                "value": 360150
               }
             ]
           },
@@ -566,5 +566,5 @@
   "timezone": "utc",
   "title": "AndysMotors – Costos y Pérdidas",
   "uid": "andys-costos",
-  "version": 2
+  "version": 3
 }

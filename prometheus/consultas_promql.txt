@@ -136,7 +136,8 @@ sum(increase(monto_transado_clp_total[$__range]))
 #   CLP 279.720 por agendamiento no guardado
 #   CLP 186.480 por oportunidad sin cliente
 #   CLP 1.132.200 x 22% de abandono por pago fallido sobre el 4% normal
-# Umbral comun: verde, amarillo 35.700 (costo mensual), rojo 357.000 (10x)
+# Umbral comun: verde, amarillo 36.015 (costo mensual), rojo 360.150 (10x)
+# Costo mensual: USD 37,91 (AWS Pricing Calculator) x 950 = CLP 36.015
 # =====================================================================
 
 # P1. Perdida estimada por visitas no guardadas (CLP)
@@ -167,12 +168,12 @@ clamp_min(
 # Consulta C - Pagos
 60 * clamp_min(sum(rate(pagos_total{resultado!="aprobado"}[2m])) - 0.04 * sum(rate(pagos_total[2m])), 0) * 0.22 * 1132200
 
-# P6. Costo mensual de la observabilidad (CLP/mes; reemplazar por el de la Fase 9)
-vector(35700)
+# P6. Costo mensual de la observabilidad (CLP/mes, estimate de la Fase 9)
+vector(36015)
 
 # P7. ¿Cuantos meses de observabilidad paga la perdida del periodo? (verde, amarillo 1, rojo 12)
 (
     ((sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range]))) * 279720 or vector(0))
   + ((sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range]))) * 186480 or vector(0))
   + (clamp_min(sum(increase(pagos_total{resultado!="aprobado"}[$__range])) - 0.04 * sum(increase(pagos_total[$__range])), 0) * 0.22 * 1132200 or vector(0))
-) / 35700
+) / 36015
