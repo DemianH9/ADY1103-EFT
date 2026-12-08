@@ -1,0 +1,18 @@
+# Evidencia C04 - Health de las 6 plataformas y archivos de log
+# Fecha (UTC): 2026-12-08 03:33:11
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+8081: {"status":"ok","servicio":"web","uptime_segundos":555}
+8082: {"status":"ok","servicio":"stock","uptime_segundos":555}
+8083: {"status":"ok","servicio":"agenda","uptime_segundos":557}
+8084: {"status":"ok","servicio":"crm","uptime_segundos":555}
+8085: {"status":"ok","servicio":"pagos","uptime_segundos":557}
+8086: {"status":"ok","servicio":"gateway","uptime_segundos":556}
+
+total 148
+-rw-r--r--. 1 root root 27994 Dec  8 03:33 agenda.log
+-rw-r--r--. 1 root root 27467 Dec  8 03:33 crm.log
+-rw-r--r--. 1 root root  4163 Dec  8 03:33 gateway.log
+-rw-r--r--. 1 root root 27918 Dec  8 03:33 pagos.log
+-rw-r--r--. 1 root root 27521 Dec  8 03:33 stock.log
+-rw-r--r--. 1 root root 27073 Dec  8 03:33 web.log

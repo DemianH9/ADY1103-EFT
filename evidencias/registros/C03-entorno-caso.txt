@@ -1,0 +1,13 @@
+# Evidencia C03 - 8 contenedores de AndysMotors
+# Fecha (UTC): 2026-12-08 03:33:11
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+NAME                    IMAGE                COMMAND                  SERVICE           CREATED         STATUS                   PORTS
+andys-agenda-api        andys-motors:local   "docker-entrypoint.s…"   agenda-api        9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8083->8083/tcp, :::8083->8083/tcp
+andys-crm-api           andys-motors:local   "docker-entrypoint.s…"   crm-api           9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8084->8084/tcp, :::8084->8084/tcp
+andys-gateway-externo   andys-motors:local   "docker-entrypoint.s…"   gateway-externo   9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8086->8086/tcp, :::8086->8086/tcp
+andys-haproxy           haproxy:3.0-alpine   "docker-entrypoint.s…"   haproxy           9 minutes ago   Up 9 minutes             0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:8404->8404/tcp, :::8404->8404/tcp
+andys-pagos-api         andys-motors:local   "docker-entrypoint.s…"   pagos-api         9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8085->8085/tcp, :::8085->8085/tcp
+andys-postgres          postgres:16-alpine   "docker-entrypoint.s…"   postgres          9 minutes ago   Up 9 minutes (healthy)   0.0.0.0:5432->5432/tcp, :::5432->5432/tcp
+andys-stock-api         andys-motors:local   "docker-entrypoint.s…"   stock-api         9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8082->8082/tcp, :::8082->8082/tcp
+andys-web-api           andys-motors:local   "docker-entrypoint.s…"   web-api           9 minutes ago   Up 9 minutes (healthy)   8080/tcp, 0.0.0.0:8081->8081/tcp, :::8081->8081/tcp
