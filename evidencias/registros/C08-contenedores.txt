@@ -1,0 +1,20 @@
+# Evidencia C08 - Contenedores en ejecucion y memoria
+# Fecha (UTC): 2026-12-08 03:36:46
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+NAMES                   STATUS
+grafana                 Up 37 seconds
+prometheus              Up 37 seconds
+node-exporter           Up 37 seconds
+andys-haproxy           Up 12 minutes
+andys-crm-api           Up 12 minutes (healthy)
+andys-web-api           Up 12 minutes (healthy)
+andys-agenda-api        Up 12 minutes (healthy)
+andys-gateway-externo   Up 12 minutes (healthy)
+andys-postgres          Up 12 minutes (healthy)
+andys-stock-api         Up 12 minutes (healthy)
+andys-pagos-api         Up 12 minutes (healthy)
+
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       709Mi       868Mi        17Mi       2.2Gi       2.8Gi
+Swap:             0B          0B          0B

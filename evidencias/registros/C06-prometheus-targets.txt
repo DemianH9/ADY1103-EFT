@@ -1,0 +1,13 @@
+# Evidencia C06 - Targets de Prometheus
+# Fecha (UTC): 2026-12-08 03:36:46
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+andysmotors-plataformas    http://localhost:8083/metrics    alta   up
+andysmotors-plataformas    http://localhost:8084/metrics    alta   up
+andysmotors-plataformas    http://localhost:8085/metrics    alta   up
+andysmotors-plataformas    http://localhost:8086/metrics    alta   up
+andysmotors-plataformas    http://localhost:8081/metrics    media  up
+andysmotors-plataformas    http://localhost:8082/metrics    media  up
+haproxy                    http://localhost:8404/metrics    -      up
+node                       http://localhost:9100/metrics    -      up
+prometheus                 http://localhost:9090/metrics    -      up

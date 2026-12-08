@@ -1,0 +1,30 @@
+# Evidencia C07 - Grafana y datasource Prometheus
+# Fecha (UTC): 2026-12-08 03:36:46
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+{
+  "commit": "5b85c4c2fcf5d32d4f68aaef345c53096359b2f1",
+  "database": "ok",
+  "version": "11.1.0"
+}
+[
+    {
+        "id": 1,
+        "uid": "prometheus-andys",
+        "orgId": 1,
+        "name": "Prometheus",
+        "type": "prometheus",
+        "typeName": "Prometheus",
+        "typeLogoUrl": "public/app/plugins/datasource/prometheus/img/prometheus_logo.svg",
+        "access": "proxy",
+        "url": "http://localhost:9090",
+        "user": "",
+        "database": "",
+        "basicAuth": false,
+        "isDefault": true,
+        "jsonData": {
+            "timeInterval": "10s"
+        },
+        "readOnly": true
+    }
+]
