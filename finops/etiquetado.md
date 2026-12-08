@@ -25,6 +25,11 @@ registros [C24](../evidencias/registros/C24-recursos-etiquetados.txt) y
 
 ## Limitaciones del Learner Lab
 
+- **Tag Editor no se puede usar:** el rol del Learner Lab no tiene permiso para Resource
+  Explorer, así que la búsqueda `Proyecto=AndysMotors` en *Resource Groups & Tag Editor* falla.
+  La evidencia C24 se obtuvo con la API equivalente (`aws resourcegroupstaggingapi get-resources
+  --tag-filters Key=Proyecto,Values=AndysMotors`, registro C24) y la foto C24 es esa salida en
+  forma de tabla: 7 recursos con las 6 etiquetas.
 - Las *etiquetas de asignación de costos* no se pueden activar en Billing desde el Learner Lab.
   En producción se activan `Proyecto`, `CentroCosto` y `Componente` para ver el gasto por
   etiqueta en Cost Explorer.

@@ -1,0 +1,24 @@
+# Evidencia C23 - Correo de confirmacion de suscripcion SNS
+# Transcripcion del correo recibido en de.hurtubia@duocuc.cl (Gmail institucional Duoc UC)
+# Fecha de recepcion: 2026-12-08 01:21 (America/Santiago, UTC-03:00) = 2026-12-08 04:21 UTC
+# ------------------------------------------------------------
+De:      AWS Notifications <no-reply@sns.amazonaws.com>
+Para:    de.hurtubia@duocuc.cl
+Asunto:  AWS Notification - Subscription Confirmation
+Fecha:   2026-12-08 01:21 (UTC-03:00)
+
+You have chosen to subscribe to the topic:
+arn:aws:sns:us-east-1:082312117588:andysmotors-soporte-alertas
+
+To confirm this subscription, click or visit the link below (If this was in error no action is necessary):
+Confirm subscription
+[enlace omitido: contiene un token de un solo uso]
+
+Please do not reply directly to this email. If you wish to remove yourself from receiving all future SNS subscription confirmation requests please send an email to sns-opt-out
+
+# ------------------------------------------------------------
+# Resultado al hacer clic en "Confirm subscription" (pagina de AWS SNS):
+Subscription confirmed!
+You have successfully subscribed.
+Your subscription's id is:
+arn:aws:sns:us-east-1:082312117588:andysmotors-soporte-alertas:d02c50d0-6519-4158-b35c-95b1e98fda17
