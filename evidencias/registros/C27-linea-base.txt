@@ -1,0 +1,36 @@
+# Evidencia C27 - Indicadores antes de las fallas
+# Fecha (UTC): 2026-12-08 15:40:00
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+Exito agenda %:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1796744400.213,
+                    "100"
+                ]
+            }
+        ]
+    }
+}
+Pagos no aprobados %:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1796744400.351,
+                    "3.9215686274509802"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,49 @@
+# Evidencia C34 - Eventos warn/error por plataforma durante el incidente
+# Fecha (UTC): 2026-12-08 16:13:05
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+-----------------------------------------------------------
+|                     GetQueryResults                     |
++---------------------------------+-----------------------+
+|  queryLanguage                  |  CWLI                 |
+|  status                         |  Complete             |
++---------------------------------+-----------------------+
+||                        results                        ||
+|+----------+--------------------------------------------+|
+||   field  |                   value                    ||
+|+----------+--------------------------------------------+|
+||  servicio|  agenda                                    ||
+||  mensaje |  agendamiento descartado sin persistir     ||
+||  eventos |  1787                                      ||
+||  servicio|  crm                                       ||
+||  mensaje |  oportunidad creada sin cliente asociado   ||
+||  eventos |  1272                                      ||
+||  servicio|  gateway                                   ||
+||  mensaje |  el proveedor externo devolvio un error    ||
+||  eventos |  20                                        ||
+||  servicio|  agenda                                    ||
+||  mensaje |  escenario de falla modificado             ||
+||  eventos |  4                                         ||
+||  servicio|  gateway                                   ||
+||  mensaje |  escenario de falla modificado             ||
+||  eventos |  4                                         ||
+||  servicio|  crm                                       ||
+||  mensaje |  escenario de falla modificado             ||
+||  eventos |  4                                         ||
+||  servicio|  stock                                     ||
+||  mensaje |  escenario de falla modificado             ||
+||  eventos |  3                                         ||
+||  servicio|  pagos                                     ||
+||  mensaje |  escenario de falla modificado             ||
+||  eventos |  2                                         ||
+|+----------+--------------------------------------------+|
+||                      statistics                       ||
+|+------------------------------------+------------------+|
+||  bytesScanned                      |  19161717.0      ||
+||  estimatedBytesSkipped             |  0.0             ||
+||  estimatedRecordsSkipped           |  0.0             ||
+||  logGroupsScanned                  |  1.0             ||
+||  recordsMatched                    |  3096.0          ||
+||  recordsScanned                    |  77553.0         ||
+||  resultCount                       |  8.0             ||
+|+------------------------------------+------------------+|
