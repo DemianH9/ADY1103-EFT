@@ -1,0 +1,58 @@
+# =====================================================================
+# prometheus.yml - AndysMotors - EFT ADY1103 - Demian Hurtubia
+# Recolecta: infraestructura (node_exporter), borde (HAProxy) y las
+# 6 plataformas del caso (metricas RED + metricas de negocio).
+# Todas las plataformas agregan solas la etiqueta "servicio".
+# =====================================================================
+
+global:
+  scrape_interval: 15s        # frecuencia por defecto de recoleccion
+  evaluation_interval: 15s    # frecuencia de evaluacion de reglas
+  external_labels:            # se agregan a todas las series (identifican el origen)
+    empresa: andysmotors
+    entorno: lab-eft
+
+scrape_configs:
+
+  # 1) Prometheus se monitorea a si mismo (salud del propio monitoreo)
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 2) Infraestructura de la instancia EC2 via node_exporter
+  - job_name: node
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          capa: infraestructura
+          host: ec2-andys-motors
+
+  # 3) Borde: HAProxy expone su exporter nativo en :8404/metrics
+  - job_name: haproxy
+    static_configs:
+      - targets: ['localhost:8404']
+        labels:
+          capa: borde
+
+  # 4) Las 6 plataformas. Intervalo de 10 s (menor que el global) porque
+  #    aqui estan las metricas de negocio: menor intervalo = menor MTTD.
+  - job_name: andysmotors-plataformas
+    scrape_interval: 10s
+    scrape_timeout: 5s        # si una plataforma no responde en 5 s, el target queda DOWN
+    metrics_path: /metrics
+    static_configs:
+      # Plataformas de cara al cliente
+      - targets: ['localhost:8081', 'localhost:8082']    # web, stock
+        labels:
+          capa: aplicacion
+          criticidad: media
+      # Plataformas criticas: donde se pierde dinero (post-mortem 4.1)
+      - targets: ['localhost:8083', 'localhost:8084', 'localhost:8085']   # agenda, crm, pagos
+        labels:
+          capa: aplicacion
+          criticidad: alta
+      # Proveedor externo de pagos (dependencia de terceros)
+      - targets: ['localhost:8086']                      # gateway
+        labels:
+          capa: tercero
+          criticidad: alta

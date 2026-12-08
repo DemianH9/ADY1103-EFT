@@ -1,0 +1,55 @@
+# =====================================================================
+# Stack de monitoreo Open Source - AndysMotors - EFT ADY1103
+# Autor: Demian Hurtubia | Acciones del post-mortem: AC-1, AC-2, AC-3
+# Se despliega en la MISMA EC2 que el entorno del caso (t3.medium).
+# Ejecutar desde esta carpeta:  docker compose up -d
+# =====================================================================
+services:
+
+  # Prometheus: recolecta (scrape) las metricas de las 6 plataformas,
+  # de HAProxy y de node_exporter y las guarda en su base de series.
+  prometheus:
+    image: prom/prometheus:v2.53.0          # version fija: despliegue reproducible
+    container_name: prometheus
+    network_mode: host                      # ve los puertos del host como localhost; escucha en :9090
+    restart: unless-stopped                 # vuelve solo al reiniciar la instancia del lab
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d   # ROTACION por tiempo: borra datos de mas de 15 dias
+      - --storage.tsdb.retention.size=2GB   # ROTACION por tamano: tope de 2 GB en un disco de 20 GiB
+      - --web.enable-lifecycle              # permite recargar la config sin reiniciar (POST /-/reload)
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro  # config versionada en Git
+      - prometheus_data:/prometheus                                    # datos persistentes
+
+  # node_exporter: metricas de la INSTANCIA EC2 (CPU, memoria, disco,
+  # red). Es el exporter de infraestructura que pide el encargo.
+  node-exporter:
+    image: prom/node-exporter:v1.8.1
+    container_name: node-exporter
+    network_mode: host                      # mide la red real del host; escucha en :9100
+    pid: host                               # ve los procesos del host, no los del contenedor
+    restart: unless-stopped
+    command:
+      - --path.rootfs=/host                 # lee el sistema de archivos del host montado en /host
+    volumes:
+      - /:/host:ro,rslave                   # raiz del host en solo lectura
+
+  # Grafana: los 3 dashboards (Infraestructura, Negocio, Costos y Perdidas).
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: grafana
+    network_mode: host                      # escucha en :3000 y llega a Prometheus en localhost:9090
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}  # viene de infraestructura/.env (NO se sube a Git)
+      - GF_USERS_ALLOW_SIGN_UP=false        # nadie puede crearse una cuenta
+    volumes:
+      - grafana_data:/var/lib/grafana                           # dashboards y usuarios persistentes
+      - ../grafana/provisioning:/etc/grafana/provisioning:ro    # datasource declarado como codigo
+
+volumes:
+  prometheus_data:
+  grafana_data:

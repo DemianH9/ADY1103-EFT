@@ -1,0 +1,12 @@
+# Datasource de Grafana declarado como codigo: al levantar el
+# contenedor, Grafana ya queda conectado a Prometheus.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus-andys        # uid fijo: los dashboards exportados lo referencian
+    type: prometheus
+    access: proxy                # Grafana consulta desde el servidor, no desde el navegador
+    url: http://localhost:9090   # red host: Prometheus esta en el mismo host
+    isDefault: true
+    jsonData:
+      timeInterval: 10s          # igual al scrape_interval de las plataformas
