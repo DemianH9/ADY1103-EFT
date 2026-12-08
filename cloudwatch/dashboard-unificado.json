@@ -1,0 +1,70 @@
+{
+  "start": "-PT1H",
+  "periodOverride": "inherit",
+  "widgets": [
+    {
+      "type": "text", "x": 0, "y": 0, "width": 24, "height": 2,
+      "properties": {
+        "markdown": "## AndysMotors – Dashboard unificado (EFT ADY1103)\nMétricas de negocio derivadas de logs (filtros métricos, namespace `AndysMotors`), consultas de Logs Insights sobre `/andysmotors/plataformas` y la CPU de la EC2 que se miraba el día del incidente INC-2026-1114. Hora en UTC."
+      }
+    },
+    {
+      "type": "metric", "x": 0, "y": 2, "width": 12, "height": 7,
+      "properties": {
+        "title": "W1. Métricas de negocio desde logs (eventos/min)",
+        "region": "us-east-1", "view": "timeSeries", "stacked": false, "stat": "Sum", "period": 60,
+        "metrics": [
+          [ "AndysMotors", "AgendamientosDescartados", { "label": "Agendamientos descartados (AC-5)", "color": "#d62728" } ],
+          [ "AndysMotors", "OportunidadesSinCliente", { "label": "Oportunidades sin cliente", "color": "#ff7f0e" } ],
+          [ "AndysMotors", "PagosNoAprobados", { "label": "Pagos no aprobados (4xx/5xx)", "color": "#9467bd" } ],
+          [ "AndysMotors", "PeticionesLentasSLO", { "label": "Peticiones > 2 s (SLO)", "color": "#bcbd22" } ],
+          [ "AndysMotors", "ErroresAplicacion", { "label": "Errores de aplicacion", "color": "#8c564b" } ]
+        ],
+        "yAxis": { "left": { "min": 0, "label": "Eventos por minuto", "showUnits": false } },
+        "annotations": { "horizontal": [ { "label": "Umbral AC-5 (>= 1 descarte/min)", "value": 1, "color": "#d62728" } ] }
+      }
+    },
+    {
+      "type": "log", "x": 12, "y": 2, "width": 12, "height": 7,
+      "properties": {
+        "title": "W2. Eventos warn/error por plataforma",
+        "region": "us-east-1", "view": "timeSeries", "stacked": true,
+        "query": "SOURCE '/andysmotors/plataformas' | fields @timestamp, servicio, nivel\n| filter nivel = \"warn\" or nivel = \"error\"\n| stats count(*) as eventos by servicio, bin(1m)"
+      }
+    },
+    {
+      "type": "log", "x": 0, "y": 9, "width": 8, "height": 7,
+      "properties": {
+        "title": "W3. Agendamientos descartados por sucursal",
+        "region": "us-east-1", "view": "bar",
+        "query": "SOURCE '/andysmotors/plataformas' | filter mensaje = \"agendamiento descartado sin persistir\"\n| stats count(*) as descartados by sucursal\n| sort descartados desc"
+      }
+    },
+    {
+      "type": "log", "x": 8, "y": 9, "width": 16, "height": 7,
+      "properties": {
+        "title": "W4. Latencia p95 por plataforma desde logs (ms)",
+        "region": "us-east-1", "view": "timeSeries", "stacked": false,
+        "query": "SOURCE '/andysmotors/plataformas' | filter mensaje = \"peticion atendida\" and ruta != \"/metrics\" and ruta != \"/health\"\n| stats pct(duracion_ms, 95) as p95_ms by servicio, bin(1m)"
+      }
+    },
+    {
+      "type": "log", "x": 0, "y": 16, "width": 16, "height": 8,
+      "properties": {
+        "title": "W5. Últimos 20 errores con request_id",
+        "region": "us-east-1", "view": "table",
+        "query": "SOURCE '/andysmotors/plataformas' | fields @timestamp, servicio, mensaje, destino, request_id\n| filter nivel = \"error\"\n| sort @timestamp desc\n| limit 20"
+      }
+    },
+    {
+      "type": "metric", "x": 16, "y": 16, "width": 8, "height": 8,
+      "properties": {
+        "title": "W7. CPU EC2 (lo que se miraba el día del incidente)",
+        "region": "us-east-1", "view": "singleValue", "sparkline": true, "stat": "Average", "period": 300,
+        "metrics": [
+          [ "AWS/EC2", "CPUUtilization", "InstanceId", "i-0e8270d70de4763d0", { "label": "CPU EC2 (%)" } ]
+        ]
+      }
+    }
+  ]
+}
