@@ -1,0 +1,7 @@
+# Secretos locales
+.env
+infraestructura/.env
+*.pem
+
+# Guia personal de trabajo (no se entrega)
+guia-eft.md
