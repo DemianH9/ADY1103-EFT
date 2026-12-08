@@ -1,0 +1,221 @@
+# Evidencia C24 - Recursos con Proyecto=AndysMotors
+# Fecha (UTC): 2026-12-08 04:38:54
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+[
+    {
+        "Recurso": "arn:aws:ec2:us-east-1:082312117588:security-group/sg-09099f1c4596dba08",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "monitoreo"
+            },
+            {
+                "Key": "Name",
+                "Value": "andys-motors-eft-sg"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:sns:us-east-1:082312117588:andysmotors-soporte-alertas",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "alertas"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:cloudwatch::082312117588:dashboard/AndysMotors-EFT-Unificado",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "monitoreo"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:ec2:us-east-1:082312117588:instance/i-0e8270d70de4763d0",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "monitoreo"
+            },
+            {
+                "Key": "Name",
+                "Value": "andys-motors-eft"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:ec2:us-east-1:082312117588:volume/vol-0df5790216a998325",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "monitoreo"
+            },
+            {
+                "Key": "Name",
+                "Value": "andys-motors-eft"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:cloudwatch:us-east-1:082312117588:alarm:AndysMotors-AC5-AgendamientosDescartados",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "alertas"
+            }
+        ]
+    },
+    {
+        "Recurso": "arn:aws:logs:us-east-1:082312117588:log-group:/andysmotors/plataformas",
+        "Etiquetas": [
+            {
+                "Key": "Proyecto",
+                "Value": "AndysMotors"
+            },
+            {
+                "Key": "CentroCosto",
+                "Value": "TI-Observabilidad"
+            },
+            {
+                "Key": "Entorno",
+                "Value": "lab-eft"
+            },
+            {
+                "Key": "Responsable",
+                "Value": "de.hurtubia"
+            },
+            {
+                "Key": "Evaluacion",
+                "Value": "ADY1103-EFT"
+            },
+            {
+                "Key": "Componente",
+                "Value": "logs"
+            }
+        ]
+    }
+]

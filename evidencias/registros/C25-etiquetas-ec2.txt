@@ -1,0 +1,15 @@
+# Evidencia C25 - Etiquetas de la instancia EC2
+# Fecha (UTC): 2026-12-08 04:38:54
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+--------------------------------------
+|            DescribeTags            |
++--------------+---------------------+
+|  CentroCosto |  TI-Observabilidad  |
+|  Componente  |  monitoreo          |
+|  Entorno     |  lab-eft            |
+|  Evaluacion  |  ADY1103-EFT        |
+|  Name        |  andys-motors-eft   |
+|  Proyecto    |  AndysMotors        |
+|  Responsable |  de.hurtubia        |
++--------------+---------------------+
