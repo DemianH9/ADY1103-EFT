@@ -1,79 +1,51 @@
 {
-  "uid": "andys-negocio",
-  "title": "AndysMotors – Negocio",
   "description": "Audiencia: gerencia comercial. Indicadores de negocio en lenguaje ejecutivo.",
-  "tags": [
-    "andysmotors",
-    "eft-ady1103"
-  ],
-  "timezone": "utc",
   "editable": true,
   "graphTooltip": 1,
-  "refresh": "10s",
-  "time": {
-    "from": "now-30m",
-    "to": "now"
-  },
-  "schemaVersion": 39,
+  "id": 3,
   "panels": [
     {
-      "id": 1,
-      "title": "N1. ¿Qué % de las visitas agendadas queda realmente guardado?",
-      "type": "gauge",
-      "description": "De cada 100 visitas que piden los clientes, cuantas quedan guardadas (meta 99%, minimo 98%).",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus-andys"
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-andys"
-          },
-          "refId": "A",
-          "expr": "100 * sum(increase(agendamientos_confirmados_total[5m]))\n    / sum(increase(agendamientos_solicitados_total[5m]))",
-          "editorMode": "code",
-          "legendFormat": "Visitas guardadas",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 8,
-        "h": 8
-      },
+      "description": "De cada 100 visitas que piden los clientes, cuantas quedan guardadas (meta 99%, minimo 98%).",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "value": null,
-                "color": "red"
+                "color": "red",
+                "value": null
               },
               {
-                "value": 98,
-                "color": "yellow"
+                "color": "yellow",
+                "value": 98
               },
               {
-                "value": 99,
-                "color": "green"
+                "color": "green",
+                "value": 99
               }
             ]
           },
-          "min": 0,
-          "max": 100,
-          "decimals": 1,
-          "color": {
-            "mode": "thresholds"
-          }
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
       "options": {
         "reduceOptions": {
           "calcs": [
@@ -84,16 +56,6 @@
         },
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
-    },
-    {
-      "id": 2,
-      "title": "N2. Visitas solicitadas vs. guardadas por minuto",
-      "type": "timeseries",
-      "description": "Si las dos lineas se separan, hay clientes con una visita que no existe.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -101,67 +63,65 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "60 * sum(rate(agendamientos_solicitados_total[2m]))",
           "editorMode": "code",
-          "legendFormat": "Solicitadas por clientes",
+          "expr": "100 * sum(increase(agendamientos_confirmados_total[5m]))\n    / sum(increase(agendamientos_solicitados_total[5m]))",
+          "instant": false,
+          "legendFormat": "Visitas guardadas",
           "range": true,
-          "instant": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-andys"
-          },
-          "refId": "B",
-          "expr": "60 * sum(rate(agendamientos_confirmados_total[2m]))",
-          "editorMode": "code",
-          "legendFormat": "Guardadas en el sistema",
-          "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 8,
-        "y": 0,
-        "w": 16,
-        "h": 8
+      "title": "N1. ¿Qué % de las visitas agendadas queda realmente guardado?",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Si las dos lineas se separan, hay clientes con una visita que no existe.",
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: visitas/min",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              }
-            ]
-          },
-          "min": 0,
           "color": {
             "mode": "palette-classic"
           },
           "custom": {
             "axisLabel": "Visitas por minuto",
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineWidth": 2,
             "fillOpacity": 10,
+            "lineWidth": 2,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "off"
             }
-          }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "suffix: visitas/min"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 0
+      },
+      "id": 2,
       "options": {
         "legend": {
           "displayMode": "list",
@@ -172,16 +132,6 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "id": 3,
-      "title": "N3. Oportunidades comerciales con cliente asignado (%)",
-      "type": "stat",
-      "description": "Porcentaje de oportunidades del CRM que quedaron asociadas a un cliente (meta 99%).",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -189,50 +139,76 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "100 * sum(increase(oportunidades_vinculadas_total[5m]))\n    / sum(increase(oportunidades_creadas_total[5m]))",
           "editorMode": "code",
-          "legendFormat": "Con cliente",
+          "expr": "60 * sum(rate(agendamientos_solicitados_total[2m]))",
+          "instant": false,
+          "legendFormat": "Solicitadas por clientes",
           "range": true,
-          "instant": false
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "editorMode": "code",
+          "expr": "60 * sum(rate(agendamientos_confirmados_total[2m]))",
+          "instant": false,
+          "legendFormat": "Guardadas en el sistema",
+          "range": true,
+          "refId": "B"
         }
       ],
-      "gridPos": {
-        "x": 0,
-        "y": 8,
-        "w": 8,
-        "h": 7
+      "title": "N2. Visitas solicitadas vs. guardadas por minuto",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Porcentaje de oportunidades del CRM que quedaron asociadas a un cliente (meta 99%).",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "value": null,
-                "color": "red"
+                "color": "red",
+                "value": null
               },
               {
-                "value": 95,
-                "color": "yellow"
+                "color": "yellow",
+                "value": 95
               },
               {
-                "value": 99,
-                "color": "green"
+                "color": "green",
+                "value": 99
               }
             ]
           },
-          "min": 0,
-          "max": 100,
-          "decimals": 1,
-          "color": {
-            "mode": "thresholds"
-          }
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
       "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -240,22 +216,8 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "textMode": "auto",
-        "showPercentChange": false
-      }
-    },
-    {
-      "id": 4,
-      "title": "N4. Resultado de los pagos en el período",
-      "type": "piechart",
-      "description": "Pagos aprobados, rechazados y con error en el rango de tiempo seleccionado.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
+        "showPercentChange": false,
+        "textMode": "auto"
       },
       "targets": [
         {
@@ -263,27 +225,30 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "sum by (resultado) (increase(pagos_total[$__range]))",
           "editorMode": "code",
-          "legendFormat": "{{resultado}}",
-          "range": false,
-          "instant": true
+          "expr": "100 * sum(increase(oportunidades_vinculadas_total[5m]))\n    / sum(increase(oportunidades_creadas_total[5m]))",
+          "instant": false,
+          "legendFormat": "Con cliente",
+          "range": true,
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 8,
-        "y": 8,
-        "w": 8,
-        "h": 7
+      "title": "N3. Oportunidades comerciales con cliente asignado (%)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Pagos aprobados, rechazados y con error en el rango de tiempo seleccionado.",
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
-          "decimals": 0,
           "color": {
             "mode": "palette-classic"
-          }
+          },
+          "decimals": 0,
+          "unit": "short"
         },
         "overrides": [
           {
@@ -295,8 +260,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "green",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -310,8 +275,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "orange"
+                  "fixedColor": "orange",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -325,23 +290,22 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "red"
+                  "fixedColor": "red",
+                  "mode": "fixed"
                 }
               }
             ]
           }
         ]
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 8
+      },
+      "id": 4,
       "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "pieType": "pie",
         "displayLabels": [
           "percent"
         ],
@@ -354,19 +318,17 @@
             "percent"
           ]
         },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
         "tooltip": {
           "mode": "single"
         }
-      }
-    },
-    {
-      "id": 5,
-      "title": "N5. Pagos no aprobados (%) vs. tasa normal de 4%",
-      "type": "timeseries",
-      "description": "Porcentaje de pagos rechazados o con error; lo normal es 4%.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -374,63 +336,73 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "100 * sum(rate(pagos_total{resultado!=\"aprobado\"}[2m])) / sum(rate(pagos_total[2m]))",
           "editorMode": "code",
-          "legendFormat": "Pagos no aprobados",
-          "range": true,
-          "instant": false
+          "expr": "sum by (resultado) (increase(pagos_total[$__range]))",
+          "instant": true,
+          "legendFormat": "{{resultado}}",
+          "range": false,
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 16,
-        "y": 8,
-        "w": 8,
-        "h": 7
+      "title": "N4. Resultado de los pagos en el período",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Porcentaje de pagos rechazados o con error; lo normal es 4%.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 6,
-                "color": "yellow"
-              },
-              {
-                "value": 10,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
           "color": {
             "mode": "thresholds"
           },
           "custom": {
             "axisLabel": "Pagos no aprobados (%)",
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineWidth": 2,
             "fillOpacity": 10,
+            "lineWidth": 2,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "area"
             }
-          }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 6
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 8
+      },
+      "id": 5,
       "options": {
         "legend": {
           "displayMode": "list",
@@ -441,16 +413,6 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "id": 6,
-      "title": "N6. Visitas perdidas por sucursal",
-      "type": "bargauge",
-      "description": "Visitas pedidas por clientes que no quedaron guardadas, por sucursal, en el periodo.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -458,45 +420,58 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "sum by (sucursal) (increase(agendamientos_solicitados_total[$__range]))\n  - sum by (sucursal) (increase(agendamientos_confirmados_total[$__range]))",
           "editorMode": "code",
-          "legendFormat": "{{sucursal}}",
-          "range": false,
-          "instant": true
+          "expr": "100 * sum(rate(pagos_total{resultado!=\"aprobado\"}[2m])) / sum(rate(pagos_total[2m]))",
+          "instant": false,
+          "legendFormat": "Pagos no aprobados",
+          "range": true,
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 0,
-        "y": 15,
-        "w": 16,
-        "h": 8
+      "title": "N5. Pagos no aprobados (%) vs. tasa normal de 4%",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Visitas pedidas por clientes que no quedaron guardadas, por sucursal, en el periodo.",
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: visitas",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 1,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
-          "decimals": 0,
           "color": {
             "mode": "thresholds"
-          }
+          },
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "suffix: visitas"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 0,
+        "y": 15
+      },
+      "id": 6,
       "options": {
+        "displayMode": "gradient",
+        "namePlacement": "auto",
+        "orientation": "horizontal",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -504,22 +479,9 @@
           "fields": "",
           "values": false
         },
-        "orientation": "horizontal",
-        "displayMode": "gradient",
         "showUnfilled": true,
-        "valueMode": "color",
-        "namePlacement": "auto",
-        "sizing": "auto"
-      }
-    },
-    {
-      "id": 7,
-      "title": "N7. Monto aprobado en el período",
-      "type": "stat",
-      "description": "Pesos chilenos de pagos aprobados en el rango de tiempo seleccionado.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
+        "sizing": "auto",
+        "valueMode": "color"
       },
       "targets": [
         {
@@ -527,55 +489,95 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "sum(increase(monto_transado_clp_total[$__range]))",
           "editorMode": "code",
-          "legendFormat": "Monto aprobado",
+          "expr": "sum by (sucursal) (increase(agendamientos_solicitados_total[$__range]))\n  - sum by (sucursal) (increase(agendamientos_confirmados_total[$__range]))",
+          "instant": true,
+          "legendFormat": "{{sucursal}}",
           "range": false,
-          "instant": true
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 16,
-        "y": 15,
-        "w": 8,
-        "h": 8
+      "title": "N6. Visitas perdidas por sucursal",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Pesos chilenos de pagos aprobados en el rango de tiempo seleccionado.",
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: CLP",
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "value": null,
-                "color": "blue"
+                "color": "blue",
+                "value": null
               }
             ]
           },
-          "decimals": 0,
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
-          }
+          "unit": "locale"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 15
+      },
+      "id": 7,
       "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
-        "textMode": "auto",
-        "showPercentChange": false
-      }
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "editorMode": "code",
+          "expr": "sum(increase(monto_transado_clp_total[$__range]))",
+          "instant": true,
+          "legendFormat": "Monto aprobado",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "N7. Monto aprobado en el período (CLP)",
+      "type": "stat"
     }
-  ]
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": [
+    "andysmotors",
+    "eft-ady1103"
+  ],
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "title": "AndysMotors – Negocio",
+  "uid": "andys-negocio",
+  "version": 2
 }

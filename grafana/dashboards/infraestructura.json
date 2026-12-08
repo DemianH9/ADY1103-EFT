@@ -1,65 +1,17 @@
 {
-  "uid": "andys-infra",
-  "title": "AndysMotors – Infraestructura",
   "description": "Audiencia: equipo tecnico / SRE. Responde: ¿que componente o dependencia se degrado?",
-  "tags": [
-    "andysmotors",
-    "eft-ady1103"
-  ],
-  "timezone": "utc",
   "editable": true,
   "graphTooltip": 1,
-  "refresh": "10s",
-  "time": {
-    "from": "now-30m",
-    "to": "now"
-  },
-  "schemaVersion": 39,
+  "id": 2,
   "panels": [
     {
-      "id": 1,
-      "title": "I1. Estado de los targets de scraping",
-      "type": "state-timeline",
-      "description": "1 = Prometheus logra recolectar el target (UP); 0 = caido (DOWN).",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus-andys"
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-andys"
-          },
-          "refId": "A",
-          "expr": "up",
-          "editorMode": "code",
-          "legendFormat": "{{job}} {{instance}}",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 7
-      },
+      "description": "1 = Prometheus logra recolectar el target (UP); 0 = caido (DOWN).",
       "fieldConfig": {
         "defaults": {
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "red"
-              },
-              {
-                "value": 1,
-                "color": "green"
-              }
-            ]
-          },
           "color": {
             "mode": "thresholds"
           },
@@ -69,47 +21,57 @@
           },
           "mappings": [
             {
-              "type": "value",
               "options": {
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 0
-                },
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 1
+                  "index": 1,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
-          ]
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
       "options": {
-        "showValue": "auto",
-        "mergeValues": true,
-        "rowHeight": 0.9,
         "alignValue": "left",
         "legend": {
-          "showLegend": false,
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": false
         },
+        "mergeValues": true,
+        "rowHeight": 0.9,
+        "showValue": "auto",
         "tooltip": {
           "mode": "single"
         }
-      }
-    },
-    {
-      "id": 2,
-      "title": "I2. CPU de la instancia EC2 (%)",
-      "type": "timeseries",
-      "description": "Uso de CPU de la EC2: muestra que la CPU no explica el incidente.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -117,64 +79,74 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m])))",
           "editorMode": "code",
-          "legendFormat": "CPU EC2",
+          "expr": "up",
+          "instant": false,
+          "legendFormat": "{{job}} {{instance}}",
           "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 0,
-        "y": 7,
-        "w": 12,
-        "h": 8
+      "title": "I1. Estado de los targets de scraping",
+      "type": "state-timeline"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Uso de CPU de la EC2: muestra que la CPU no explica el incidente.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 70,
-                "color": "yellow"
-              },
-              {
-                "value": 85,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
-          "max": 100,
           "color": {
             "mode": "thresholds"
           },
           "custom": {
             "axisLabel": "CPU (%)",
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineWidth": 2,
             "fillOpacity": 10,
+            "lineWidth": 2,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "dashed"
             }
-          }
+          },
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 7
+      },
+      "id": 2,
       "options": {
         "legend": {
           "displayMode": "list",
@@ -185,16 +157,6 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "id": 3,
-      "title": "I3. Memoria usada de la EC2 (%)",
-      "type": "gauge",
-      "description": "Porcentaje de memoria RAM usada en la instancia (t3.medium, 4 GB).",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -202,48 +164,58 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
           "editorMode": "code",
-          "legendFormat": "Memoria",
+          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m])))",
+          "instant": false,
+          "legendFormat": "CPU EC2",
           "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 12,
-        "y": 7,
-        "w": 6,
-        "h": 8
+      "title": "I2. CPU de la instancia EC2 (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Porcentaje de memoria RAM usada en la instancia (t3.medium, 4 GB).",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "value": null,
-                "color": "green"
+                "color": "green",
+                "value": null
               },
               {
-                "value": 75,
-                "color": "yellow"
+                "color": "yellow",
+                "value": 75
               },
               {
-                "value": 90,
-                "color": "red"
+                "color": "red",
+                "value": 90
               }
             ]
           },
-          "min": 0,
-          "max": 100,
-          "color": {
-            "mode": "thresholds"
-          }
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 7
+      },
+      "id": 3,
       "options": {
         "reduceOptions": {
           "calcs": [
@@ -254,16 +226,6 @@
         },
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
-    },
-    {
-      "id": 4,
-      "title": "I4. Disco raíz usado (%)",
-      "type": "bargauge",
-      "description": "Porcentaje usado del volumen raiz EBS gp3 de 20 GiB.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -271,146 +233,146 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/\",fstype!~\"tmpfs|overlay\"}\n         / node_filesystem_size_bytes{mountpoint=\"/\",fstype!~\"tmpfs|overlay\"})",
           "editorMode": "code",
+          "expr": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
+          "instant": false,
+          "legendFormat": "Memoria",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "I3. Memoria usada de la EC2 (%)",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "description": "Porcentaje usado del volumen raiz EBS gp3 de 20 GiB.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 7
+      },
+      "id": 4,
+      "options": {
+        "displayMode": "gradient",
+        "namePlacement": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "editorMode": "code",
+          "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/\",fstype!~\"tmpfs|overlay\"}\n         / node_filesystem_size_bytes{mountpoint=\"/\",fstype!~\"tmpfs|overlay\"})",
+          "instant": false,
           "legendFormat": "Disco /",
           "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 18,
-        "y": 7,
-        "w": 6,
-        "h": 8
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 70,
-                "color": "yellow"
-              },
-              {
-                "value": 85,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
-          "max": 100,
-          "color": {
-            "mode": "thresholds"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "orientation": "horizontal",
-        "displayMode": "gradient",
-        "showUnfilled": true,
-        "valueMode": "color",
-        "namePlacement": "auto",
-        "sizing": "auto"
-      }
+      "title": "I4. Disco raíz usado (%)",
+      "type": "bargauge"
     },
     {
-      "id": 5,
-      "title": "I5. Disponibilidad técnica por plataforma (% respuestas no-5xx)",
-      "type": "stat",
-      "description": "Porcentaje de respuestas sin error 5xx por plataforma (SLO 99,5%, SLA 99%).",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus-andys"
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-andys"
-          },
-          "refId": "A",
-          "expr": "100 * sum by (servicio) (rate(http_requests_total{route!~\"/metrics|/health|/admin.*\", status_code!~\"5..\"}[2m]))\n    / sum by (servicio) (rate(http_requests_total{route!~\"/metrics|/health|/admin.*\"}[2m]))",
-          "editorMode": "code",
-          "legendFormat": "{{servicio}}",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 15,
-        "w": 24,
-        "h": 5
-      },
+      "description": "Porcentaje de respuestas sin error 5xx por plataforma (SLO 99,5%, SLA 99%).",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "value": null,
-                "color": "red"
+                "color": "red",
+                "value": null
               },
               {
-                "value": 99,
-                "color": "yellow"
+                "color": "yellow",
+                "value": 99
               },
               {
-                "value": 99.5,
-                "color": "green"
+                "color": "green",
+                "value": 99.5
               }
             ]
           },
-          "min": 0,
-          "max": 100,
-          "decimals": 2,
-          "color": {
-            "mode": "thresholds"
-          }
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "id": 5,
       "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
-        "textMode": "auto",
-        "showPercentChange": false
-      }
-    },
-    {
-      "id": 6,
-      "title": "I6. Latencia p95 por plataforma (s)",
-      "type": "timeseries",
-      "description": "Percentil 95 del tiempo de respuesta por plataforma (SLO 2 s, SLA 3 s); reacciona a db_lenta y gateway_lento.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto"
       },
       "targets": [
         {
@@ -418,63 +380,73 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "histogram_quantile(0.95,\n  sum by (le, servicio) (rate(http_request_duration_seconds_bucket{route!~\"/metrics|/health|/admin.*\"}[2m])))",
           "editorMode": "code",
+          "expr": "100 * sum by (servicio) (rate(http_requests_total{route!~\"/metrics|/health|/admin.*\", status_code!~\"5..\"}[2m]))\n    / sum by (servicio) (rate(http_requests_total{route!~\"/metrics|/health|/admin.*\"}[2m]))",
+          "instant": false,
           "legendFormat": "{{servicio}}",
           "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 0,
-        "y": 20,
-        "w": 12,
-        "h": 9
+      "title": "I5. Disponibilidad técnica por plataforma (% respuestas no-5xx)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
       },
+      "description": "Percentil 95 del tiempo de respuesta por plataforma (SLO 2 s, SLA 3 s); reacciona a db_lenta y gateway_lento.",
       "fieldConfig": {
         "defaults": {
-          "unit": "s",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 2,
-                "color": "yellow"
-              },
-              {
-                "value": 3,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
           "color": {
             "mode": "thresholds"
           },
           "custom": {
             "axisLabel": "Segundos (p95)",
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineWidth": 2,
             "fillOpacity": 10,
+            "lineWidth": 2,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "dashed"
             }
-          }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 2
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "s"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "id": 6,
       "options": {
         "legend": {
           "displayMode": "list",
@@ -485,16 +457,6 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "id": 7,
-      "title": "I7. Latencia p95 del proveedor externo de pagos (s)",
-      "type": "timeseries",
-      "description": "Percentil 95 de las llamadas de Pagos al gateway externo (normal ~0,25 s).",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-andys"
       },
       "targets": [
         {
@@ -502,143 +464,153 @@
             "type": "prometheus",
             "uid": "prometheus-andys"
           },
-          "refId": "A",
-          "expr": "histogram_quantile(0.95,\n  sum by (le) (rate(dependencia_request_duration_seconds_bucket{destino=\"gateway-externo\"}[2m])))",
           "editorMode": "code",
+          "expr": "histogram_quantile(0.95,\n  sum by (le, servicio) (rate(http_request_duration_seconds_bucket{route!~\"/metrics|/health|/admin.*\"}[2m])))",
+          "instant": false,
+          "legendFormat": "{{servicio}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "I6. Latencia p95 por plataforma (s)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "description": "Percentil 95 de las llamadas de Pagos al gateway externo (normal ~0,25 s).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "axisLabel": "Segundos (p95)",
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "editorMode": "code",
+          "expr": "histogram_quantile(0.95,\n  sum by (le) (rate(dependencia_request_duration_seconds_bucket{destino=\"gateway-externo\"}[2m])))",
+          "instant": false,
           "legendFormat": "gateway-externo p95",
           "range": true,
-          "instant": false
+          "refId": "A"
         }
       ],
-      "gridPos": {
-        "x": 12,
-        "y": 20,
-        "w": 12,
-        "h": 9
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 1,
-                "color": "yellow"
-              },
-              {
-                "value": 3,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "custom": {
-            "axisLabel": "Segundos (p95)",
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "showPoints": "never",
-            "spanNulls": false,
-            "axisPlacement": "auto",
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "dashed"
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
+      "title": "I7. Latencia p95 del proveedor externo de pagos (s)",
+      "type": "timeseries"
     },
     {
-      "id": 8,
-      "title": "I8. Respuestas con error por plataforma y código (req/min)",
-      "type": "timeseries",
-      "description": "Respuestas 4xx/5xx por minuto; reacciona a gateway_rechazos (402) y errores 502.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus-andys"
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-andys"
-          },
-          "refId": "A",
-          "expr": "60 * sum by (servicio, status_code) (\n  rate(http_requests_total{status_code=~\"4..|5..\", route!~\"/metrics|/health|/admin.*\"}[2m]))",
-          "editorMode": "code",
-          "legendFormat": "{{servicio}} {{status_code}}",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 29,
-        "w": 24,
-        "h": 8
-      },
+      "description": "Respuestas 4xx/5xx por minuto; reacciona a gateway_rechazos (402) y errores 502.",
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: req/min",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 1,
-                "color": "red"
-              }
-            ]
-          },
-          "min": 0,
           "color": {
             "mode": "thresholds"
           },
           "custom": {
             "axisLabel": "Respuestas por minuto",
+            "axisPlacement": "auto",
             "drawStyle": "bars",
-            "lineWidth": 2,
             "fillOpacity": 60,
+            "lineWidth": 2,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
             "stacking": {
-              "mode": "normal",
-              "group": "A"
+              "group": "A",
+              "mode": "normal"
             },
             "thresholdsStyle": {
               "mode": "off"
             }
-          }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "suffix: req/min"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 29
+      },
+      "id": 8,
       "options": {
         "legend": {
           "displayMode": "list",
@@ -649,7 +621,37 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-andys"
+          },
+          "editorMode": "code",
+          "expr": "60 * sum by (servicio, status_code) (\n  rate(http_requests_total{status_code=~\"4..|5..\", route!~\"/metrics|/health|/admin.*\"}[2m]))",
+          "instant": false,
+          "legendFormat": "{{servicio}} {{status_code}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "I8. Respuestas con error por plataforma y código (req/min)",
+      "type": "timeseries"
     }
-  ]
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": [
+    "andysmotors",
+    "eft-ady1103"
+  ],
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "title": "AndysMotors – Infraestructura",
+  "uid": "andys-infra",
+  "version": 2
 }
