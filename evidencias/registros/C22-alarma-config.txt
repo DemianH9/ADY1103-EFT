@@ -1,0 +1,17 @@
+# Evidencia C22 - Configuracion de la alarma AC-5
+# Fecha (UTC): 2026-12-08 04:36:48
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+{
+    "Alarma": "AndysMotors-AC5-AgendamientosDescartados",
+    "Namespace": "AndysMotors",
+    "Metrica": "AgendamientosDescartados",
+    "Estadistica": "Sum",
+    "Periodo_s": 60,
+    "Umbral": 1.0,
+    "Operador": "GreaterThanOrEqualToThreshold",
+    "Evaluaciones": 1,
+    "DatosFaltantes": "notBreaching",
+    "Acciones": "arn:aws:sns:us-east-1:082312117588:andysmotors-soporte-alertas",
+    "Estado": "OK"
+}

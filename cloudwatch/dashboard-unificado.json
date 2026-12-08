@@ -57,6 +57,14 @@
       }
     },
     {
+      "type": "alarm", "x": 0, "y": 24, "width": 24, "height": 3,
+      "properties": {
+        "title": "W6. Estado de la alarma AC-5",
+        "alarms": [ "arn:aws:cloudwatch:us-east-1:082312117588:alarm:AndysMotors-AC5-AgendamientosDescartados" ],
+        "sortBy": "stateUpdatedTimestamp", "states": []
+      }
+    },
+    {
       "type": "metric", "x": 16, "y": 16, "width": 8, "height": 8,
       "properties": {
         "title": "W7. CPU EC2 (lo que se miraba el día del incidente)",
