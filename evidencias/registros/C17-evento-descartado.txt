@@ -1,0 +1,6 @@
+# Evidencia C17 - Eventos de agendamiento descartado en CloudWatch Logs
+# Fecha (UTC): 2026-12-08 04:20:08
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+{"ts":"2026-12-08T03:45:30.309Z","nivel":"warn","servicio":"agenda","mensaje":"agendamiento descartado sin persistir","request_id":"0a03ca88-9292-4906-a9e4-925e1634feb6","cliente_nombre":"Benjamin Contreras","sucursal":"Providencia"}	{"ts":"2026-12-08T03:45:30.509Z","nivel":"warn","servicio":"agenda","mensaje":"agendamiento descartado sin persistir","request_id":"8e815944-ca46-4850-8cc8-3ba5dac42caf","cliente_nombre":"Diego Espinoza","sucursal":"Santiago Centro"}	{"ts":"2026-12-08T03:45:33.330Z","nivel":"warn","servicio":"agenda","mensaje":"agendamiento descartado sin persistir","request_id":"0b182db3-832c-4a62-97b1-511b4ab5378e","cliente_nombre":"Diego Munoz","sucursal":"Santiago Centro"}	{"ts":"2026-12-08T03:45:37.147Z","nivel":"warn","servicio":"agenda","mensaje":"agendamiento descartado sin persistir","request_id":"31a9938e-abe2-4568-8a25-c58d35e37c39","cliente_nombre":"Camila Rojas","sucursal":"Maipu"}	{"ts":"2026-12-08T03:45:38.756Z","nivel":"warn","servicio":"agenda","mensaje":"agendamiento descartado sin persistir","request_id":"f34241f6-d535-4978-979f-4dde9f35d712","cliente_nombre":"Josefa Munoz","sucursal":"Concepcion"}
+None

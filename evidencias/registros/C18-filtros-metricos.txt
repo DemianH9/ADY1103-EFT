@@ -1,0 +1,13 @@
+# Evidencia C18 - 5 filtros metricos del namespace AndysMotors
+# Fecha (UTC): 2026-12-08 04:20:09
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                     DescribeMetricFilters                                                                    |
++-------------------------------+----------------------------------------------------------------------------------+--------------+----------------------------+
+|  agenda-descartados           |  { $.mensaje = "agendamiento descartado sin persistir" }                         |  AndysMotors |  AgendamientosDescartados  |
+|  crm-oportunidades-sin-cliente|  { $.mensaje = "oportunidad creada sin cliente asociado" }                       |  AndysMotors |  OportunidadesSinCliente   |
+|  errores-aplicacion           |  { $.nivel = "error" }                                                           |  AndysMotors |  ErroresAplicacion         |
+|  pagos-no-aprobados           |  { $.servicio = "pagos" && $.mensaje = "peticion atendida" && $.status >= 400 }  |  AndysMotors |  PagosNoAprobados          |
+|  peticiones-lentas            |  { $.mensaje = "peticion atendida" && $.duracion_ms > 2000 }                     |  AndysMotors |  PeticionesLentasSLO       |
++-------------------------------+----------------------------------------------------------------------------------+--------------+----------------------------+

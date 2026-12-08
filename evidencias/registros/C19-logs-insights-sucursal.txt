@@ -1,0 +1,35 @@
+# Evidencia C19 - Logs Insights: descartados por sucursal
+# Fecha (UTC): 2026-12-08 04:20:14
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+---------------------------------------------
+|              GetQueryResults              |
++------------------------+------------------+
+|  queryLanguage         |  CWLI            |
+|  status                |  Complete        |
++------------------------+------------------+
+||                 results                 ||
+|+-----------------+-----------------------+|
+||      field      |         value         ||
+|+-----------------+-----------------------+|
+||  sucursal       |  Vina del Mar         ||
+||  descartados    |  125                  ||
+||  sucursal       |  Maipu                ||
+||  descartados    |  121                  ||
+||  sucursal       |  Santiago Centro      ||
+||  descartados    |  120                  ||
+||  sucursal       |  Providencia          ||
+||  descartados    |  116                  ||
+||  sucursal       |  Concepcion           ||
+||  descartados    |  105                  ||
+|+-----------------+-----------------------+|
+||               statistics                ||
+|+--------------------------+--------------+|
+||  bytesScanned            |  5845959.0   ||
+||  estimatedBytesSkipped   |  10751681.0  ||
+||  estimatedRecordsSkipped |  43784.0     ||
+||  logGroupsScanned        |  1.0         ||
+||  recordsMatched          |  587.0       ||
+||  recordsScanned          |  23239.0     ||
+||  resultCount             |  5.0         ||
+|+--------------------------+--------------+|
