@@ -1,0 +1,30 @@
+# Evidencia C12 - Tipo, unidad y umbrales de cada panel de los 3 dashboards
+# Fecha (UTC): 2026-12-08 03:59:42
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+== AndysMotors – Costos y Pérdidas
+- P0. Supuestos del cálculo | text | unidad: None | umbrales: []
+- P1. Pérdida estimada por visitas no guardadas | stat | unidad: suffix: CLP | umbrales: [(None, 'green'), (35700, 'yellow'), (357000, 'red')]
+- P2. Pérdida estimada por oportunidades sin cliente | stat | unidad: suffix: CLP | umbrales: [(None, 'green'), (35700, 'yellow'), (357000, 'red')]
+- P3. Pérdida estimada por pagos fallidos sobre lo normal | stat | unidad: suffix: CLP | umbrales: [(None, 'green'), (35700, 'yellow'), (357000, 'red')]
+- P4. Pérdida total estimada del período | stat | unidad: suffix: CLP | umbrales: [(None, 'green'), (35700, 'yellow'), (357000, 'red')]
+- P6. Costo mensual de la observabilidad | stat | unidad: suffix: CLP/mes | umbrales: [(None, 'blue')]
+- P7. ¿Cuántos meses de observabilidad paga la pérdida del período? | gauge | unidad: suffix: meses | umbrales: [(None, 'green'), (1, 'yellow'), (12, 'red')]
+- P5. Ritmo de pérdida (CLP por minuto) | timeseries | unidad: suffix: CLP/min | umbrales: [(None, 'green'), (35700, 'yellow'), (357000, 'red')]
+== AndysMotors – Infraestructura
+- I1. Estado de los targets de scraping | state-timeline | unidad: None | umbrales: [(None, 'red'), (1, 'green')]
+- I2. CPU de la instancia EC2 (%) | timeseries | unidad: percent | umbrales: [(None, 'green'), (70, 'yellow'), (85, 'red')]
+- I3. Memoria usada de la EC2 (%) | gauge | unidad: percent | umbrales: [(None, 'green'), (75, 'yellow'), (90, 'red')]
+- I4. Disco raíz usado (%) | bargauge | unidad: percent | umbrales: [(None, 'green'), (70, 'yellow'), (85, 'red')]
+- I5. Disponibilidad técnica por plataforma (% respuestas no-5xx) | stat | unidad: percent | umbrales: [(None, 'red'), (99, 'yellow'), (99.5, 'green')]
+- I6. Latencia p95 por plataforma (s) | timeseries | unidad: s | umbrales: [(None, 'green'), (2, 'yellow'), (3, 'red')]
+- I7. Latencia p95 del proveedor externo de pagos (s) | timeseries | unidad: s | umbrales: [(None, 'green'), (1, 'yellow'), (3, 'red')]
+- I8. Respuestas con error por plataforma y código (req/min) | timeseries | unidad: suffix: req/min | umbrales: [(None, 'green'), (1, 'red')]
+== AndysMotors – Negocio
+- N1. ¿Qué % de las visitas agendadas queda realmente guardado? | gauge | unidad: percent | umbrales: [(None, 'red'), (98, 'yellow'), (99, 'green')]
+- N2. Visitas solicitadas vs. guardadas por minuto | timeseries | unidad: suffix: visitas/min | umbrales: [(None, 'green')]
+- N3. Oportunidades comerciales con cliente asignado (%) | stat | unidad: percent | umbrales: [(None, 'red'), (95, 'yellow'), (99, 'green')]
+- N4. Resultado de los pagos en el período | piechart | unidad: short | umbrales: []
+- N5. Pagos no aprobados (%) vs. tasa normal de 4% | timeseries | unidad: percent | umbrales: [(None, 'green'), (6, 'yellow'), (10, 'red')]
+- N6. Visitas perdidas por sucursal | bargauge | unidad: suffix: visitas | umbrales: [(None, 'green'), (1, 'red')]
+- N7. Monto aprobado en el período | stat | unidad: suffix: CLP | umbrales: [(None, 'blue')]

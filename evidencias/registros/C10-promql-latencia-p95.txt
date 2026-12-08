@@ -1,0 +1,66 @@
+# Evidencia C10 - I6 latencia p95 por plataforma (prueba corta)
+# Fecha (UTC): 2026-12-08 03:59:42
+# Host: ip-172-31-36-159.ec2.internal
+# ------------------------------------------------------------
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "servicio": "gateway"
+                },
+                "value": [
+                    1796702382.05,
+                    "9.585714285714285"
+                ]
+            },
+            {
+                "metric": {
+                    "servicio": "web"
+                },
+                "value": [
+                    1796702382.05,
+                    "1.9151785714285712"
+                ]
+            },
+            {
+                "metric": {
+                    "servicio": "crm"
+                },
+                "value": [
+                    1796702382.05,
+                    "0.9627326565143823"
+                ]
+            },
+            {
+                "metric": {
+                    "servicio": "agenda"
+                },
+                "value": [
+                    1796702382.05,
+                    "0.00475"
+                ]
+            },
+            {
+                "metric": {
+                    "servicio": "stock"
+                },
+                "value": [
+                    1796702382.05,
+                    "0.9613207547169811"
+                ]
+            },
+            {
+                "metric": {
+                    "servicio": "pagos"
+                },
+                "value": [
+                    1796702382.05,
+                    "9.634615384615383"
+                ]
+            }
+        ]
+    }
+}
