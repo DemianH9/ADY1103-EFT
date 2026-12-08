@@ -1,0 +1,24 @@
+# Evidencia C35 - Correo SNS de vuelta a OK de la alarma AC-5 (Fase 8)
+# Transcripcion del correo recibido en de.hurtubia@duocuc.cl
+# Recibido: 2026-12-08 13:30 (America/Santiago, UTC-03:00) = 16:30 UTC
+# ------------------------------------------------------------
+De:      AWS Notifications <no-reply@sns.amazonaws.com>
+Para:    de.hurtubia@duocuc.cl
+Asunto:  OK: "AndysMotors-AC5-AgendamientosDescartados" in US East (N. Virginia)
+
+You are receiving this email because your Amazon CloudWatch Alarm "AndysMotors-AC5-AgendamientosDescartados" in the US East (N. Virginia) region has entered the OK state, because "Threshold Crossed: 1 out of the last 1 datapoints [0.0 (08/12/26 16:29:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition)." at "Tuesday 08 December, 2026 16:30:01 UTC".
+
+View this alarm in the AWS Management Console:
+https://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/AndysMotors-AC5-AgendamientosDescartados
+
+Alarm Details:
+- Name:                    AndysMotors-AC5-AgendamientosDescartados
+- Description:             AC-5 post-mortem INC-2026-1114: agendamientos confirmados al cliente (201) pero no guardados en BD. Normal = 0. SLO exito de negocio >= 99%. Accion: revisar el ultimo despliegue de Agenda y hacer rollback.
+- State Change:            ALARM -> OK
+- Reason for State Change: Threshold Crossed: 1 out of the last 1 datapoints [0.0 (08/12/26 16:29:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).
+- Timestamp:               Tuesday 08 December, 2026 16:30:01 UTC
+- AWS Account:             082312117588
+- Alarm Arn:               arn:aws:cloudwatch:us-east-1:082312117588:alarm:AndysMotors-AC5-AgendamientosDescartados
+(Threshold, Monitored Metric y State Change Actions identicos al correo ALARM: ver correo-alarma.txt)
+
+[Enlace de desuscripcion omitido]
